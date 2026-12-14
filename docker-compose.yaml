@@ -1,6 +1,6 @@
 services:
   tsdproxy:
-    image: almeidapaulopt/tsdproxy:latest
+    image: stephenrjr/tsdproxy:latest
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - datadir:/data

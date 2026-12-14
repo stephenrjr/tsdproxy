@@ -95,7 +95,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/almeidapaulopt/tsdproxy
+        - github.com/stephenrjr/tsdproxy
   exclusions:
     generated: lax
     paths:
