@@ -25,13 +25,13 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/almeidapaulopt/tsdproxy/grafana"
-	"github.com/almeidapaulopt/tsdproxy/internal/api"
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/core"
-	"github.com/almeidapaulopt/tsdproxy/internal/dashboard"
-	pm "github.com/almeidapaulopt/tsdproxy/internal/proxymanager"
-	"github.com/almeidapaulopt/tsdproxy/web"
+	"github.com/stephenrjr/tsdproxy/grafana"
+	"github.com/stephenrjr/tsdproxy/internal/api"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/core"
+	"github.com/stephenrjr/tsdproxy/internal/dashboard"
+	pm "github.com/stephenrjr/tsdproxy/internal/proxymanager"
+	"github.com/stephenrjr/tsdproxy/web"
 )
 
 const (

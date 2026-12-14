@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/web"
+	"github.com/stephenrjr/tsdproxy/web"
 )
 
 const (
