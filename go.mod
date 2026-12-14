@@ -30,8 +30,8 @@ require (
 	golang.org/x/text v0.45.0
 	golang.org/x/time v0.16.0
 	gopkg.in/yaml.v3 v3.0.1
-	tailscale.com v1.106.4
-	tailscale.com/client/tailscale/v2 v2.12.0
+	tailscale.com v1.106.5
+	tailscale.com/client/tailscale/v2 v2.13.0
 )
 
 require (
