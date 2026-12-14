@@ -12,7 +12,7 @@ import (
 	"github.com/creasty/defaults"
 	"gopkg.in/yaml.v3"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 type (

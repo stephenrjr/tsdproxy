@@ -19,9 +19,9 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	dto "github.com/prometheus/client_model/go"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/metrics"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/tlsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/core/metrics"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/tlsproviders"
 )
 
 // These tests verify the existence of two issues flagged in the uncommitted

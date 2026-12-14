@@ -10,7 +10,7 @@ import (
 	devents "github.com/moby/moby/api/types/events"
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders"
 )
 
 func newTestDockerClient(t *testing.T) *Client {

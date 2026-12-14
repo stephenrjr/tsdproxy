@@ -15,8 +15,8 @@ import (
 
 	"golang.org/x/sync/semaphore"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/tlsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/tlsproviders"
 )
 
 // Provider implements tlsproviders.Provider using Tailscale's CertPair.

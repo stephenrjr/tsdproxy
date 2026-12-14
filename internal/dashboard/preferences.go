@@ -14,7 +14,7 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 var (

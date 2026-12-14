@@ -6,7 +6,7 @@ package magicdns
 import (
 	"context"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/dnsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/dnsproviders"
 )
 
 // Provider is a no-op DNS provider for MagicDNS (Tailscale internal DNS).

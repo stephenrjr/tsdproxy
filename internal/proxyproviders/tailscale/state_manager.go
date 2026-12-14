@@ -11,7 +11,7 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/config"
 )
 
 // stateMeta tracks the configuration used to create the current tsnet state,

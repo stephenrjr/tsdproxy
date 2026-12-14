@@ -14,8 +14,8 @@ import (
 	incusapi "github.com/lxc/incus/v7/shared/api"
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders"
 )
 
 func newTestInstance(config map[string]string, ips []netip.Addr) *instance {

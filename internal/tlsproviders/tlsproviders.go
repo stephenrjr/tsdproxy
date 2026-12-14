@@ -7,7 +7,7 @@ import (
 	"context"
 	"crypto/tls"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/lifecycle"
+	"github.com/stephenrjr/tsdproxy/internal/lifecycle"
 )
 
 type (

@@ -9,7 +9,7 @@ import (
 
 	"go.uber.org/goleak"
 
-	"github.com/almeidapaulopt/tsdproxy/web"
+	"github.com/stephenrjr/tsdproxy/web"
 )
 
 func TestMain(m *testing.M) {

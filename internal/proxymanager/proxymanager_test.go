@@ -14,12 +14,12 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/dnsproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/proxyproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/tlsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/dnsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/proxyproviders"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders"
+	"github.com/stephenrjr/tsdproxy/internal/tlsproviders"
 )
 
 // Stubs for proxymanager tests (not overlapping with proxy_test.go or providers_test.go stubs).

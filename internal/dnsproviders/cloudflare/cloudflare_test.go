@@ -15,7 +15,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/httpclient"
+	"github.com/stephenrjr/tsdproxy/internal/core/httpclient"
 )
 
 func testServer(t *testing.T, handler http.HandlerFunc) (*Provider, *httptest.Server) {

@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders"
 
 	"github.com/creasty/defaults"
 	"github.com/fsnotify/fsnotify"

@@ -16,7 +16,7 @@ import (
 	"golang.org/x/sync/semaphore"
 	"tailscale.com/client/local"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 type portEntry struct {

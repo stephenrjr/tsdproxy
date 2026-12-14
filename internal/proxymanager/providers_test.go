@@ -7,11 +7,11 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/dnsproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/proxyproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/tlsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/dnsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/proxyproviders"
+	"github.com/stephenrjr/tsdproxy/internal/tlsproviders"
 )
 
 func TestResolveAndSetProviders_PerProxyACMEUsesResolvedDNSProvider(t *testing.T) {

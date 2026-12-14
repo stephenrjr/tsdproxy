@@ -8,7 +8,7 @@ import (
 
 	"tailscale.com/client/tailscale/apitype"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 // whoisResolver abstracts the WhoIs call on local.Client so the identity

@@ -13,8 +13,8 @@ import (
 	dto "github.com/prometheus/client_model/go"
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/metrics"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/core/metrics"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 // These tests verify two metric-lifecycle bugs flagged in the uncommitted

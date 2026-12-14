@@ -14,7 +14,7 @@ import (
 	"github.com/moby/moby/api/types/network"
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/web"
+	"github.com/stephenrjr/tsdproxy/web"
 )
 
 var testAssets = web.NewAssets("", os.TempDir(), "sh", false)

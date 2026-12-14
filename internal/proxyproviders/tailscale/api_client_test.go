@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
 )
 
 func TestNewAPIClientFactoryTrimsWhitespace(t *testing.T) {

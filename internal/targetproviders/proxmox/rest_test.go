@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
 )
 
 // newPVE returns a test server exposing a minimal Proxmox VE API plus a

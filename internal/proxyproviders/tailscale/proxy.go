@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/proxyproviders"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/proxyproviders"
 
 	"github.com/rs/zerolog"
 	"golang.org/x/sync/semaphore"

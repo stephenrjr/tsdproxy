@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 // isNilInterface reports whether v is a nil interface value or a typed nil

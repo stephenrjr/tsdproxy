@@ -14,7 +14,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/consts"
+	"github.com/stephenrjr/tsdproxy/internal/consts"
 
 	"github.com/fsnotify/fsnotify"
 	"github.com/rs/zerolog"

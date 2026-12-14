@@ -19,8 +19,8 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/consts"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/consts"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 func newTestTCPConfig(t *testing.T, targetAddr string) model.PortConfig {

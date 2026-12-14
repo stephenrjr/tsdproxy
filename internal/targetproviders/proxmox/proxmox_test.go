@@ -12,7 +12,7 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders"
 )
 
 // mockAPIClient implements APIClient for unit testing without a Proxmox VE

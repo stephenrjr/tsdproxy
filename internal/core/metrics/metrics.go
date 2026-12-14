@@ -15,7 +15,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	dto "github.com/prometheus/client_model/go"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core"
+	"github.com/stephenrjr/tsdproxy/internal/core"
 )
 
 // Metrics holds Prometheus metrics for per-proxy request instrumentation.

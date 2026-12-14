@@ -12,7 +12,7 @@ import (
 	"github.com/rs/zerolog"
 	tailscale "tailscale.com/client/tailscale/v2"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
 )
 
 // AuthConfig holds the authentication configuration for auth key resolution.

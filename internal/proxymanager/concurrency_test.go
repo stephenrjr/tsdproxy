@@ -18,11 +18,11 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/dnsproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/proxyproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/tlsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/dnsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/proxyproviders"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders"
+	"github.com/stephenrjr/tsdproxy/internal/tlsproviders"
 )
 
 type mockProxyInterface struct {

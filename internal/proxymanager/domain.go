@@ -13,11 +13,11 @@ import (
 
 	"tailscale.com/client/local"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/dnsproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/tlsproviders"
-	tailscaletls "github.com/almeidapaulopt/tsdproxy/internal/tlsproviders/tailscale"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/dnsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/tlsproviders"
+	tailscaletls "github.com/stephenrjr/tsdproxy/internal/tlsproviders/tailscale"
 )
 
 func (pm *ProxyManager) setupDomainForProxy(p *Proxy, proxyConfig *model.Config) error {

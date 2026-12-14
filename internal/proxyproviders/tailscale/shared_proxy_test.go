@@ -9,8 +9,8 @@ import (
 	"github.com/rs/zerolog"
 	"golang.org/x/sync/semaphore"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 func TestNewSharedProxy_AcceptsAllProtocols(t *testing.T) {

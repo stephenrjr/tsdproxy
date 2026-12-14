@@ -13,9 +13,9 @@ import (
 
 	"tailscale.com/client/local"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/proxyproviders"
-	tsproxy "github.com/almeidapaulopt/tsdproxy/internal/proxyproviders/tailscale"
-	"github.com/almeidapaulopt/tsdproxy/internal/tlsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/proxyproviders"
+	tsproxy "github.com/stephenrjr/tsdproxy/internal/proxyproviders/tailscale"
+	"github.com/stephenrjr/tsdproxy/internal/tlsproviders"
 )
 
 func (proxy *Proxy) getCustomTLSListener(portName string) (net.Listener, error) {

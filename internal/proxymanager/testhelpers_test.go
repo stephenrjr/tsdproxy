@@ -12,9 +12,9 @@ import (
 	"github.com/libdns/libdns"
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/dnsproviders"
-	"github.com/almeidapaulopt/tsdproxy/internal/tlsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/dnsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/tlsproviders"
 )
 
 // -- Shared mock DNS provider -------------------------------------------------

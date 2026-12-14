@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders"
 
 	"github.com/fsnotify/fsnotify"
 	"github.com/rs/zerolog"

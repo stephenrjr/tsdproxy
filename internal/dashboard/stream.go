@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core"
-	"github.com/almeidapaulopt/tsdproxy/internal/dom"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/proxymanager"
-	"github.com/almeidapaulopt/tsdproxy/internal/ui/pages"
+	"github.com/stephenrjr/tsdproxy/internal/core"
+	"github.com/stephenrjr/tsdproxy/internal/dom"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/proxymanager"
+	"github.com/stephenrjr/tsdproxy/internal/ui/pages"
 
 	"github.com/a-h/templ"
 	"github.com/google/uuid"

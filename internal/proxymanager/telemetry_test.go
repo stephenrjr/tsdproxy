@@ -30,8 +30,8 @@ import (
 	semconv "go.opentelemetry.io/otel/semconv/v1.41.0"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/core"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 // newTestTracerProvider builds a TracerProvider with an in-memory sync exporter

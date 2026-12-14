@@ -15,7 +15,7 @@ import (
 	"github.com/creasty/defaults"
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
 )
 
 const defaultControlURL = "https://controlplane.tailscale.com"

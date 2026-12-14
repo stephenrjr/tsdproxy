@@ -23,8 +23,8 @@ import (
 	"tailscale.com/ipn/ipnstate"
 	"tailscale.com/tsnet"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/consts"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/consts"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 // servicesIdleTimeout is how long the services server stays running after the

@@ -14,7 +14,7 @@ import (
 	"golang.org/x/sync/semaphore"
 	"tailscale.com/tsnet"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 const nodeEventBufferSize = 64

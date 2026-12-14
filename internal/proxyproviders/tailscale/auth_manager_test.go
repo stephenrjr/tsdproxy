@@ -15,7 +15,7 @@ import (
 	"github.com/stretchr/testify/require"
 	tailscale "tailscale.com/client/tailscale/v2"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
 )
 
 // --- APIClientFactory tests ---

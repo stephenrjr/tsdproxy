@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 const testPollInterval = 10 * time.Millisecond

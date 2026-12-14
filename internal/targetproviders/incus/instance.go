@@ -16,9 +16,9 @@ import (
 	incusapi "github.com/lxc/incus/v7/shared/api"
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders/settings"
-	"github.com/almeidapaulopt/tsdproxy/web"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders/settings"
+	"github.com/stephenrjr/tsdproxy/web"
 )
 
 var rfc1123Hostname = regexp.MustCompile(`^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$`)

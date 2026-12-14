@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 // testCmd is a simple command type used in EventLoop tests.

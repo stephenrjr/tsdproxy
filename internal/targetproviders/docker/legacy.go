@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strconv"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders/settings"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders/settings"
 )
 
 func (c *container) getLegacyPort(ctx context.Context) (model.PortConfig, error) {

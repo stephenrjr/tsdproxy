@@ -6,8 +6,8 @@ package proxymanager
 import (
 	"sync"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/webhook"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/core/webhook"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 const statusSubChanBuf = 64

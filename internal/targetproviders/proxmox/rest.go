@@ -17,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/core/httpclient"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/core/httpclient"
 )
 
 type (

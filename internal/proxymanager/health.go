@@ -16,8 +16,8 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/httpclient"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/core/httpclient"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 // HealthStatus represents the health of a proxy's backend target.

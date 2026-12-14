@@ -7,7 +7,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 // ErrTargetNotFound is returned by AddTarget, DeleteProxy, or ReResolve when

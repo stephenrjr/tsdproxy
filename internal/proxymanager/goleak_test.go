@@ -11,6 +11,6 @@ import (
 
 func TestMain(m *testing.M) {
 	goleak.VerifyTestMain(m,
-		goleak.IgnoreTopFunction("github.com/almeidapaulopt/tsdproxy/internal/core/webhook.(*Sender).worker"),
+		goleak.IgnoreTopFunction("github.com/stephenrjr/tsdproxy/internal/core/webhook.(*Sender).worker"),
 	)
 }

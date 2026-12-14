@@ -6,7 +6,7 @@ package dnsproviders
 import (
 	"context"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/lifecycle"
+	"github.com/stephenrjr/tsdproxy/internal/lifecycle"
 )
 
 type (

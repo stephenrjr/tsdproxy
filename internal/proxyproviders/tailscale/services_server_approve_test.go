@@ -22,7 +22,7 @@ import (
 	"tailscale.com/tailcfg"
 	"tailscale.com/tsnet"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
 )
 
 func TestApproveServiceDevice_NilTSServer_ReturnsNil(t *testing.T) {

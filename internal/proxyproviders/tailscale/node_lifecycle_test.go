@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"tailscale.com/tsnet"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 // --- NewNodeLifecycle ---

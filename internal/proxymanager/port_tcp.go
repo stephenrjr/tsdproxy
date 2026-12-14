@@ -13,8 +13,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/metrics"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/core/metrics"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 
 	"github.com/rs/zerolog"
 )

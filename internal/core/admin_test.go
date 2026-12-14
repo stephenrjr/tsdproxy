@@ -13,10 +13,10 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/consts"
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/consts"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/model"
 )
 
 func newTestProxyAuth(t *testing.T, token string) *ProxyAuth {

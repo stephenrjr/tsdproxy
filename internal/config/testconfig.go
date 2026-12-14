@@ -3,7 +3,7 @@
 
 package config
 
-import "github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
+import "github.com/stephenrjr/tsdproxy/internal/core/secretstring"
 
 // NewTestData creates a minimal *Data for use in tests.
 func NewTestData(dataDir, authKey string) *Data {

@@ -20,9 +20,9 @@ import (
 	"github.com/libdns/libdns"
 	"golang.org/x/time/rate"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/httpclient"
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
-	"github.com/almeidapaulopt/tsdproxy/internal/dnsproviders"
+	"github.com/stephenrjr/tsdproxy/internal/core/httpclient"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/dnsproviders"
 )
 
 const defaultAPIBaseURL = "https://api.cloudflare.com/client/v4"

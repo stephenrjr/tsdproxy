@@ -10,7 +10,7 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/config"
 )
 
 // TestRemoteIncusProvider exercises the provider against a real remote Incus

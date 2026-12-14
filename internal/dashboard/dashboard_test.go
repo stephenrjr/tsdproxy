@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/proxymanager"
-	"github.com/almeidapaulopt/tsdproxy/internal/ui/pages"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/proxymanager"
+	"github.com/stephenrjr/tsdproxy/internal/ui/pages"
 
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"

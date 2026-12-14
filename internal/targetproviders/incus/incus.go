@@ -17,10 +17,10 @@ import (
 
 	incusapi "github.com/lxc/incus/v7/shared/api"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders"
-	"github.com/almeidapaulopt/tsdproxy/web"
+	"github.com/stephenrjr/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders"
+	"github.com/stephenrjr/tsdproxy/web"
 )
 
 const instanceRequestTimeout = 30 * time.Second

@@ -10,7 +10,7 @@ import (
 	incusclient "github.com/lxc/incus/v7/client"
 	incusapi "github.com/lxc/incus/v7/shared/api"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/config"
+	"github.com/stephenrjr/tsdproxy/internal/config"
 )
 
 type (

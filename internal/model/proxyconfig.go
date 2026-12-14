@@ -9,7 +9,7 @@ import (
 
 	"github.com/creasty/defaults"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/core/secretstring"
+	"github.com/stephenrjr/tsdproxy/internal/core/secretstring"
 )
 
 type (

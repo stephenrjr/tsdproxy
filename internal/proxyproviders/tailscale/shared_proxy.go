@@ -12,8 +12,8 @@ import (
 	"github.com/rs/zerolog"
 	"tailscale.com/client/local"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/model"
-	"github.com/almeidapaulopt/tsdproxy/internal/proxyproviders"
+	"github.com/stephenrjr/tsdproxy/internal/model"
+	"github.com/stephenrjr/tsdproxy/internal/proxyproviders"
 )
 
 var (

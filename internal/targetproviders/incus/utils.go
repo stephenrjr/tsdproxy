@@ -4,7 +4,7 @@
 package incus
 
 import (
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders/settings"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders/settings"
 )
 
 // instanceEnabled reports whether the instance config enables tsdproxy.

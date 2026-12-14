@@ -16,7 +16,7 @@ import (
 	"github.com/moby/moby/client"
 	"github.com/rs/zerolog"
 
-	"github.com/almeidapaulopt/tsdproxy/internal/targetproviders"
+	"github.com/stephenrjr/tsdproxy/internal/targetproviders"
 )
 
 // ---------------------------------------------------------------------------
