@@ -14,7 +14,6 @@ permissions:
   id-token: write
 
 jobs:
-
   prepare:
     runs-on: ubuntu-latest
     outputs:
@@ -76,10 +75,20 @@ jobs:
     strategy:
       matrix:
         include:
-          - { goarch: amd64, platform: amd64,  docker_platform: linux/amd64 }
-          - { goarch: arm64, platform: arm64,  docker_platform: linux/arm64 }
-          - { goarch: arm, goarm: "6", platform: armv6,  docker_platform: linux/arm/v6 }
-          - { goarch: arm, goarm: "7", platform: armv7,  docker_platform: linux/arm/v7 }
+          - { goarch: amd64, platform: amd64, docker_platform: linux/amd64 }
+          - { goarch: arm64, platform: arm64, docker_platform: linux/arm64 }
+          - {
+              goarch: arm,
+              goarm: "6",
+              platform: armv6,
+              docker_platform: linux/arm/v6,
+            }
+          - {
+              goarch: arm,
+              goarm: "7",
+              platform: armv7,
+              docker_platform: linux/arm/v7,
+            }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -114,7 +123,7 @@ jobs:
 
           CGO_ENABLED=0 GOOS=linux GOARCH=${{ matrix.goarch }} GOARM=${{ matrix.goarm }} \
             go build -ldflags "-s -w \
-              -X github.com/almeidapaulopt/tsdproxy/internal/core.version=dev \
+              -X github.com/stephenrjr/tsdproxy/internal/core.version=dev \
               -X tailscale.com/version.Short=${TS_VER} \
               -X tailscale.com/version.Long=${TS_VER}-TSDProxy \
               -X tailscale.com/version.GitCommit=${COMMIT} \
@@ -122,8 +131,6 @@ jobs:
               -X tailscale.com/version.longStamp=${TS_VER}-TSDProxy \
               -X tailscale.com/version.gitCommitStamp=${COMMIT}" \
             -o "$out/tsdproxyd" ./cmd/server/
-
-
 
       - name: Upload binaries
         uses: actions/upload-artifact@v7
@@ -174,8 +181,8 @@ jobs:
           platforms: linux/amd64,linux/arm64,linux/arm/v6,linux/arm/v7
           push: true
           tags: |
-            almeidapaulopt/tsdproxy:dev
-            ghcr.io/almeidapaulopt/tsdproxy:dev
+            stephenrjr/tsdproxy:dev
+            ghcr.io/stephenrjr/tsdproxy:dev
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -186,5 +193,5 @@ jobs:
           COSIGN_EXPERIMENTAL: "1"
         run: |
           digest="${{ steps.push.outputs.digest }}"
-          cosign sign --yes "almeidapaulopt/tsdproxy@${digest}"
-          cosign sign --yes "ghcr.io/almeidapaulopt/tsdproxy@${digest}"
+          cosign sign --yes "stephenrjr/tsdproxy@${digest}"
+          cosign sign --yes "ghcr.io/stephenrjr/tsdproxy@${digest}"

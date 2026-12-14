@@ -18,7 +18,6 @@ permissions:
   id-token: write
 
 jobs:
-
   meta:
     runs-on: ubuntu-latest
     outputs:
@@ -128,14 +127,14 @@ jobs:
     strategy:
       matrix:
         include:
-          - { goos: linux,   goarch: amd64, platform: linux_amd64 }
-          - { goos: linux,   goarch: arm64, platform: linux_arm64 }
-          - { goos: linux,   goarch: arm,   goarm: "6", platform: linux_armv6 }
-          - { goos: linux,   goarch: arm,   goarm: "7", platform: linux_armv7 }
+          - { goos: linux, goarch: amd64, platform: linux_amd64 }
+          - { goos: linux, goarch: arm64, platform: linux_arm64 }
+          - { goos: linux, goarch: arm, goarm: "6", platform: linux_armv6 }
+          - { goos: linux, goarch: arm, goarm: "7", platform: linux_armv7 }
           - { goos: windows, goarch: amd64, platform: windows_amd64 }
           - { goos: windows, goarch: arm64, platform: windows_arm64 }
-          - { goos: darwin,  goarch: amd64, platform: darwin_amd64 }
-          - { goos: darwin,  goarch: arm64, platform: darwin_arm64 }
+          - { goos: darwin, goarch: amd64, platform: darwin_amd64 }
+          - { goos: darwin, goarch: arm64, platform: darwin_arm64 }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -172,7 +171,7 @@ jobs:
 
           CGO_ENABLED=0 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} GOARM=${{ matrix.goarm }} \
             go build -ldflags "-s -w \
-              -X github.com/almeidapaulopt/tsdproxy/internal/core.version=${VERSION} \
+              -X github.com/stephenrjr/tsdproxy/internal/core.version=${VERSION} \
               -X tailscale.com/version.Short=${TS_VER} \
               -X tailscale.com/version.Long=${TS_VER}-TSDProxy \
               -X tailscale.com/version.GitCommit=${COMMIT} \
@@ -180,8 +179,6 @@ jobs:
               -X tailscale.com/version.longStamp=${TS_VER}-TSDProxy \
               -X tailscale.com/version.gitCommitStamp=${COMMIT}" \
             -o "dist/tsdproxyd${ext}" ./cmd/server/
-
-
 
       - name: Create archive
         env:
@@ -296,18 +293,18 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: |
-            almeidapaulopt/tsdproxy
-            ghcr.io/almeidapaulopt/tsdproxy
+            stephenrjr/tsdproxy
+            ghcr.io/stephenrjr/tsdproxy
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}
             type=raw,value=latest,enable=${{ needs.meta.outputs.make_latest == 'true' }}
           labels: |
-            io.artifacthub.package.maintainers={"name":"Paulo Almeida","email":"almeidapaulopt@gmail.com"}
+            io.artifacthub.package.maintainers={"name":"Stephen Johnson","email":"stephenrjr@gmail.com"}
             io.artifacthub.package.license=MIT
             org.opencontainers.image.title=tsdproxy
             org.opencontainers.image.description=TSDProxy
-            org.opencontainers.image.url=https://github.com/almeidapaulopt/tsdproxy
+            org.opencontainers.image.url=https://github.com/stephenrjr/tsdproxy
 
       - name: Build${{ inputs.dry_run == true && ' (dry-run, not pushed)' || '' }}
         id: push
@@ -331,8 +328,8 @@ jobs:
           COSIGN_EXPERIMENTAL: "1"
         run: |
           digest="${{ steps.push.outputs.digest }}"
-          cosign sign --yes "almeidapaulopt/tsdproxy@${digest}"
-          cosign sign --yes "ghcr.io/almeidapaulopt/tsdproxy@${digest}"
+          cosign sign --yes "stephenrjr/tsdproxy@${digest}"
+          cosign sign --yes "ghcr.io/stephenrjr/tsdproxy@${digest}"
 
   github-release:
     needs: [meta, assemble]
@@ -431,7 +428,7 @@ jobs:
         run: |
           set -euo pipefail
           REPO_DIR="homebrew-tap"
-          git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/almeidapaulopt/homebrew-tap.git" "$REPO_DIR"
+          git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/stephenrjr/homebrew-tap.git" "$REPO_DIR"
 
           cat > "$REPO_DIR/Casks/tsdproxy.rb" <<RUBY
           cask "tsdproxy" do
@@ -440,11 +437,11 @@ jobs:
             version "${VERSION}"
             sha256 arm: "${SHA_ARM64}", intel: "${SHA_AMD64}"
 
-            url "https://github.com/almeidapaulopt/tsdproxy/releases/download/v#{version}/tsdproxy_#{version}_darwin_#{arch}.tar.gz",
-                verified: "github.com/almeidapaulopt/tsdproxy/"
+            url "https://github.com/stephenrjr/tsdproxy/releases/download/v#{version}/tsdproxy_#{version}_darwin_#{arch}.tar.gz",
+                verified: "github.com/stephenrjr/tsdproxy/"
             name "TSDProxy"
             desc "Tailscale Docker reverse proxy — expose containers with one label"
-            homepage "https://github.com/almeidapaulopt/tsdproxy"
+            homepage "https://github.com/stephenrjr/tsdproxy"
 
             binary "tsdproxyd"
 
@@ -511,7 +508,7 @@ jobs:
           pkgrel=1
           pkgdesc="Tailscale Docker reverse proxy — expose containers with one label"
           arch=('x86_64' 'aarch64' 'armv6h' 'armv7h')
-          url="https://github.com/almeidapaulopt/tsdproxy"
+          url="https://github.com/stephenrjr/tsdproxy"
           license=('MIT')
           provides=('tsdproxy')
           conflicts=('tsdproxy')

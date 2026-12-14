@@ -1,4 +1,4 @@
-module github.com/almeidapaulopt/tsdproxy
+module github.com/stephenrjr/tsdproxy
 
 go 1.27.4
 
