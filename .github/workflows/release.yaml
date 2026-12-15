@@ -481,16 +481,16 @@ jobs:
         run: |
           echo "amd64=$(sha256sum "dist/tsdproxy_${VERSION}_linux_amd64.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
           echo "arm64=$(sha256sum "dist/tsdproxy_${VERSION}_linux_arm64.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-          echo "armv6=$(sha256sum "dist/tsdproxy_${VERSION}_linux_armv6.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-          echo "armv7=$(sha256sum "dist/tsdproxy_${VERSION}_linux_armv7.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+#          echo "armv6=$(sha256sum "dist/tsdproxy_${VERSION}_linux_armv6.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+#          echo "armv7=$(sha256sum "dist/tsdproxy_${VERSION}_linux_armv7.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
 
       - name: Update AUR package
         env:
           VERSION: ${{ needs.meta.outputs.version }}
           SHA_AMD64: ${{ steps.sha.outputs.amd64 }}
           SHA_ARM64: ${{ steps.sha.outputs.arm64 }}
-          SHA_ARMV6: ${{ steps.sha.outputs.armv6 }}
-          SHA_ARMV7: ${{ steps.sha.outputs.armv7 }}
+#          SHA_ARMV6: ${{ steps.sha.outputs.armv6 }}
+#          SHA_ARMV7: ${{ steps.sha.outputs.armv7 }}
           AUR_KEY: ${{ secrets.AUR_KEY }}
         run: |
           set -euo pipefail
@@ -508,7 +508,8 @@ jobs:
           pkgver=${VERSION}
           pkgrel=1
           pkgdesc="Tailscale Docker reverse proxy — expose containers with one label"
-          arch=('x86_64' 'aarch64' 'armv6h' 'armv7h')
+#          arch=('x86_64' 'aarch64' 'armv6h' 'armv7h')
+          arch=('x86_64' 'aarch64')
           url="https://github.com/stephenrjr/tsdproxy"
           license=('MIT')
           provides=('tsdproxy')
@@ -516,13 +517,13 @@ jobs:
 
           source_x86_64=("\${pkgname}-\${pkgver}-linux-amd64.tar.gz::\${url}/releases/download/v\${pkgver}/tsdproxy_\${pkgver}_linux_amd64.tar.gz")
           source_aarch64=("\${pkgname}-\${pkgver}-linux-arm64.tar.gz::\${url}/releases/download/v\${pkgver}/tsdproxy_\${pkgver}_linux_arm64.tar.gz")
-          source_armv6h=("\${pkgname}-\${pkgver}-linux-armv6.tar.gz::\${url}/releases/download/v\${pkgver}/tsdproxy_\${pkgver}_linux_armv6.tar.gz")
-          source_armv7h=("\${pkgname}-\${pkgver}-linux-armv7.tar.gz::\${url}/releases/download/v\${pkgver}/tsdproxy_\${pkgver}_linux_armv7.tar.gz")
+#          source_armv6h=("\${pkgname}-\${pkgver}-linux-armv6.tar.gz::\${url}/releases/download/v\${pkgver}/tsdproxy_\${pkgver}_linux_armv6.tar.gz")
+#          source_armv7h=("\${pkgname}-\${pkgver}-linux-armv7.tar.gz::\${url}/releases/download/v\${pkgver}/tsdproxy_\${pkgver}_linux_armv7.tar.gz")
 
           sha256sums_x86_64=('${SHA_AMD64}')
           sha256sums_aarch64=('${SHA_ARM64}')
-          sha256sums_armv6h=('${SHA_ARMV6}')
-          sha256sums_armv7h=('${SHA_ARMV7}')
+#          sha256sums_armv6h=('${SHA_ARMV6}')
+#          sha256sums_armv7h=('${SHA_ARMV7}')
 
           package() {
               install -Dm755 "tsdproxyd" "\${pkgdir}/usr/bin/tsdproxyd"
