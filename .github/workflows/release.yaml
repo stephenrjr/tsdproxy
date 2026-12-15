@@ -53,10 +53,11 @@ jobs:
           # Auto-detect stable major from release branches: the highest vN
           # branch on the remote is the current stable stream.
           # When v3 branch is created, v3 tags automatically become "latest".
-          STABLE_MAJOR=$(git ls-remote --heads origin \
-            | sed -n 's|.*refs/heads/v\([0-9][0-9]*\)$|\1|p' \
-            | sort -n | tail -1)
-
+          # STABLE_MAJOR=$(git ls-remote --heads origin \
+          #  | sed -n 's|.*refs/heads/v\([0-9][0-9]*\)$|\1|p' \
+          #  | sort -n | tail -1)
+          
+          STABLE_MAJOR="v2"
           echo "Detected stable major: ${STABLE_MAJOR:-none}" >> "$GITHUB_STEP_SUMMARY"
 
           if [ "$MAJOR" = "${STABLE_MAJOR:-0}" ] && [ "$IS_PRERELEASE" = "false" ]; then
