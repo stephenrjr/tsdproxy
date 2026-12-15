@@ -44,7 +44,7 @@ jobs:
           VERSION="${TAG#v}"
           MAJOR=$(echo "$VERSION" | cut -d. -f1)
 
-          if echo "$TAG" | grep -qE '-(alpha|beta|rc|pre|dev)'; then
+          if echo "$TAG" | grep -qE -e '-(alpha|beta|rc|pre|dev)'; then
             IS_PRERELEASE=true
           else
             IS_PRERELEASE=false
