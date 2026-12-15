@@ -77,8 +77,6 @@ jobs:
         include:
           - { goarch: amd64, platform: amd64, docker_platform: linux/amd64 }
           - { goarch: arm64, platform: arm64, docker_platform: linux/arm64 }
-#          - { goarch: arm, goarm: "6", platform: armv6, docker_platform: linux/arm/v6 }
-#          - { goarch: arm, goarm: "7", platform: armv7, docker_platform: linux/arm/v7 }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -168,7 +166,6 @@ jobs:
         with:
           context: ./docker-binaries
           file: ./Dockerfile.ci
-#          platforms: linux/amd64,linux/arm64,linux/arm/v6,linux/arm/v7
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
