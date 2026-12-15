@@ -224,7 +224,7 @@ jobs:
           VERSION: ${{ needs.meta.outputs.version }}
         run: |
           set -euo pipefail
-          for plat in amd64:amd64 arm64:arm64 armv6:arm/v6 armv7:arm/v7; do
+          for plat in amd64:amd64 arm64:arm64; do
             src="${plat%%:*}"
             dst="${plat##*:}"
             mkdir -p "docker-binaries/linux/${dst}"
@@ -309,7 +309,7 @@ jobs:
         with:
           context: ./docker-binaries
           file: ./Dockerfile.ci
-          platforms: linux/amd64,linux/arm64,linux/arm/v6,linux/arm/v7
+          platforms: linux/amd64,linux/arm64
           push: ${{ inputs.dry_run != true }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
