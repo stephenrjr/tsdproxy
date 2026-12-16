@@ -283,7 +283,6 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: |
-            ${GITHUB_REPOSITORY}
             ghcr.io/${GITHUB_REPOSITORY}
           tags: |
             type=semver,pattern={{version}}
