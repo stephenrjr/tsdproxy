@@ -111,7 +111,7 @@ jobs:
 
           CGO_ENABLED=0 GOOS=linux GOARCH=${{ matrix.goarch }} GOARM=${{ matrix.goarm }} \
             go build -ldflags "-s -w \
-              -X github.com/stephenrjr/tsdproxy/internal/core.version=dev \
+              -X github.com/${GITHUB_REPOSITORY}/internal/core.version=dev \
               -X tailscale.com/version.Short=${TS_VER} \
               -X tailscale.com/version.Long=${TS_VER}-TSDProxy \
               -X tailscale.com/version.GitCommit=${COMMIT} \
@@ -169,8 +169,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            stephenrjr/tsdproxy:dev
-            ghcr.io/stephenrjr/tsdproxy:dev
+            ${GITHUB_REPOSITORY}:dev
+            ghcr.io/${GITHUB_REPOSITORY}:dev
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -181,5 +181,5 @@ jobs:
           COSIGN_EXPERIMENTAL: "1"
         run: |
           digest="${{ steps.push.outputs.digest }}"
-          cosign sign --yes "stephenrjr/tsdproxy@${digest}"
-          cosign sign --yes "ghcr.io/stephenrjr/tsdproxy@${digest}"
+          cosign sign --yes "${GITHUB_REPOSITORY}@${digest}"
+          cosign sign --yes "ghcr.io/${GITHUB_REPOSITORY}@${digest}"
