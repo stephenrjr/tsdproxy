@@ -168,7 +168,7 @@ jobs:
 
           CGO_ENABLED=0 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} GOARM=${{ matrix.goarm }} \
             go build -ldflags "-s -w \
-              -X github.com/stephenrjr/tsdproxy/internal/core.version=${VERSION} \
+              -X github.com/${GITHUB_REPOSITORY}/internal/core.version=${VERSION} \
               -X tailscale.com/version.Short=${TS_VER} \
               -X tailscale.com/version.Long=${TS_VER}-TSDProxy \
               -X tailscale.com/version.GitCommit=${COMMIT} \
@@ -290,8 +290,8 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: |
-            stephenrjr/tsdproxy
-            ghcr.io/stephenrjr/tsdproxy
+            ${GITHUB_REPOSITORY}
+            ghcr.io/${GITHUB_REPOSITORY}
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}
@@ -301,7 +301,7 @@ jobs:
             io.artifacthub.package.license=MIT
             org.opencontainers.image.title=tsdproxy
             org.opencontainers.image.description=TSDProxy
-            org.opencontainers.image.url=https://github.com/stephenrjr/tsdproxy
+            org.opencontainers.image.url=https://github.com/${GITHUB_REPOSITORY}
 
       - name: Build${{ inputs.dry_run == true && ' (dry-run, not pushed)' || '' }}
         id: push
@@ -325,8 +325,8 @@ jobs:
           COSIGN_EXPERIMENTAL: "1"
         run: |
           digest="${{ steps.push.outputs.digest }}"
-          cosign sign --yes "stephenrjr/tsdproxy@${digest}"
-          cosign sign --yes "ghcr.io/stephenrjr/tsdproxy@${digest}"
+          cosign sign --yes "${GITHUB_REPOSITORY}@${digest}"
+          cosign sign --yes "ghcr.io/${GITHUB_REPOSITORY}@${digest}"
 
   github-release:
     needs: [meta, assemble]
@@ -425,7 +425,7 @@ jobs:
         run: |
           set -euo pipefail
           REPO_DIR="homebrew-tap"
-          git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/stephenrjr/homebrew-tap.git" "$REPO_DIR"
+          git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/${REPOSITORY_OWNER}/homebrew-tap.git" "$REPO_DIR"
 
           cat > "$REPO_DIR/Casks/tsdproxy.rb" <<RUBY
           cask "tsdproxy" do
@@ -434,11 +434,11 @@ jobs:
             version "${VERSION}"
             sha256 arm: "${SHA_ARM64}", intel: "${SHA_AMD64}"
 
-            url "https://github.com/stephenrjr/tsdproxy/releases/download/v#{version}/tsdproxy_#{version}_darwin_#{arch}.tar.gz",
-                verified: "github.com/stephenrjr/tsdproxy/"
+            url "https://github.com/${GITHUB_REPOSITORY}/releases/download/v#{version}/tsdproxy_#{version}_darwin_#{arch}.tar.gz",
+                verified: "github.com/${GITHUB_REPOSITORY}/"
             name "TSDProxy"
             desc "Tailscale Docker reverse proxy — expose containers with one label"
-            homepage "https://github.com/stephenrjr/tsdproxy"
+            homepage "https://github.com/${GITHUB_REPOSITORY}"
 
             binary "tsdproxyd"
 
@@ -501,7 +501,7 @@ jobs:
           pkgrel=1
           pkgdesc="Tailscale Docker reverse proxy — expose containers with one label"
           arch=('x86_64' 'aarch64')
-          url="https://github.com/stephenrjr/tsdproxy"
+          url="https://github.com/${REPOSITORY_NAME}"
           license=('MIT')
           provides=('tsdproxy')
           conflicts=('tsdproxy')
