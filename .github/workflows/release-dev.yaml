@@ -163,7 +163,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/${GITHUB_REPOSITORY}:dev
+            ghcr.io/$GITHUB_REPOSITORY:dev
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
