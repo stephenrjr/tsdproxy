@@ -60,13 +60,13 @@ jobs:
           STABLE_MAJOR="v2"
           echo "Detected stable major: ${STABLE_MAJOR:-none}" >> "$GITHUB_STEP_SUMMARY"
 
-          if [ "$MAJOR" = "${STABLE_MAJOR:-0}" ] && [ "$IS_PRERELEASE" = "false" ]; then
+          #if [ "$MAJOR" = "${STABLE_MAJOR:-0}" ] && [ "$IS_PRERELEASE" = "false" ]; then
             MAKE_LATEST=true
             UPDATE_PM=true
-          else
-            MAKE_LATEST=false
-            UPDATE_PM=false
-          fi
+          #else
+          #  MAKE_LATEST=false
+          #  UPDATE_PM=false
+          #fi
 
           TS_VER=$(grep '^	tailscale.com ' go.mod | awk '{print $2}')
 
@@ -287,12 +287,14 @@ jobs:
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}
-            type=raw,value=latest,enable=${{ needs.meta.outputs.make_latest == 'true' }}
+            type=raw,value=latest,enable={{is_default_branch}}
+#            type=raw,value=latest,enable=${{ needs.meta.outputs.make_latest == 'true' }}
           labels: |
             io.artifacthub.package.maintainers={"name":"Stephen Johnson","email":"stephenrjr@gmail.com"}
             io.artifacthub.package.license=MIT
             org.opencontainers.image.title=tsdproxy
             org.opencontainers.image.description=TSDProxy
+            org.opencontainers.image.created={{commit_date 'YYYY-MM-DDTHH:mm:ss.SSS[Z]'}}
             org.opencontainers.image.url=https://github.com/${GITHUB_REPOSITORY}
 
       - name: Build${{ inputs.dry_run == true && ' (dry-run, not pushed)' || '' }}
