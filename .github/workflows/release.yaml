@@ -295,7 +295,7 @@ jobs:
             org.opencontainers.image.title=tsdproxy
             org.opencontainers.image.description=TSDProxy
             org.opencontainers.image.created={{commit_date 'YYYY-MM-DDTHH:mm:ss.SSS[Z]'}}
-            org.opencontainers.image.url=https://github.com/${GITHUB_REPOSITORY}
+            org.opencontainers.image.url=https://github.com/$GITHUB_REPOSITORY
 
       - name: Build${{ inputs.dry_run == true && ' (dry-run, not pushed)' || '' }}
         id: push
