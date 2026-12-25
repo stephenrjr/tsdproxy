@@ -303,21 +303,24 @@ jobs:
           context: ./docker-binaries
           file: ./Dockerfile.ci
           platforms: linux/amd64,linux/arm64
-          push: ${{ inputs.dry_run != true }}
+          push: ${{ !inputs.dry_run }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-      - uses: sigstore/cosign-installer@v4.1.4
-        if: inputs.dry_run != true
-
+      
+      - name: Install cosign
+        if: ${{ !inputs.dry_run }}
+        uses: sigstore/cosign-installer@v4.1.4
+      
       - name: Sign images with cosign
-        if: inputs.dry_run != true
-        env:
-          COSIGN_EXPERIMENTAL: "1"
+        if: ${{ !inputs.dry_run }}
         run: |
           digest="${{ steps.push.outputs.digest }}"
+          if [ -z "$digest" ]; then
+            echo "Missing image digest from build-push step" >&2
+            exit 1
+          fi
           cosign sign --yes "ghcr.io/${GITHUB_REPOSITORY}@${digest}"
 
   github-release:
@@ -387,134 +390,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  homebrew:
-    needs: [meta, github-release]
-    if: inputs.dry_run != true && needs.meta.outputs.update_pm == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Download artifacts
-        uses: actions/download-artifact@v8
-        with:
-          name: release-assets
-          path: dist
-
-      - name: Compute SHA256 for darwin archives
-        id: sha
-        env:
-          VERSION: ${{ needs.meta.outputs.version }}
-        run: |
-          echo "amd64=$(sha256sum "dist/tsdproxy_${VERSION}_darwin_amd64.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-          echo "arm64=$(sha256sum "dist/tsdproxy_${VERSION}_darwin_arm64.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-
-      - name: Update Homebrew tap
-        env:
-          VERSION: ${{ needs.meta.outputs.version }}
-          SHA_AMD64: ${{ steps.sha.outputs.amd64 }}
-          SHA_ARM64: ${{ steps.sha.outputs.arm64 }}
-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-        run: |
-          set -euo pipefail
-          REPO_DIR="homebrew-tap"
-          git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/${REPOSITORY_OWNER}/homebrew-tap.git" "$REPO_DIR"
-
-          cat > "$REPO_DIR/Casks/tsdproxy.rb" <<RUBY
-          cask "tsdproxy" do
-            arch arm: "arm64", intel: "amd64"
-
-            version "${VERSION}"
-            sha256 arm: "${SHA_ARM64}", intel: "${SHA_AMD64}"
-
-            url "https://github.com/${GITHUB_REPOSITORY}/releases/download/v#{version}/tsdproxy_#{version}_darwin_#{arch}.tar.gz",
-                verified: "github.com/${GITHUB_REPOSITORY}/"
-            name "TSDProxy"
-            desc "Tailscale Docker reverse proxy — expose containers with one label"
-            homepage "https://github.com/${GITHUB_REPOSITORY}"
-
-            binary "tsdproxyd"
-
-            post_install do
-              if OS.mac?
-                system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/tsdproxyd"]
-              end
-            end
-          end
-          RUBY
-
-          cd "$REPO_DIR"
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Casks/tsdproxy.rb
-          git commit -m "tsdproxy ${VERSION}"
-          git push
-
-  aur:
-    needs: [meta, github-release]
-    if: inputs.dry_run != true && needs.meta.outputs.update_pm == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Download artifacts
-        uses: actions/download-artifact@v8
-        with:
-          name: release-assets
-          path: dist
-
-      - name: Compute SHA256 for linux archives
-        id: sha
-        env:
-          VERSION: ${{ needs.meta.outputs.version }}
-        run: |
-          echo "amd64=$(sha256sum "dist/tsdproxy_${VERSION}_linux_amd64.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-          echo "arm64=$(sha256sum "dist/tsdproxy_${VERSION}_linux_arm64.tar.gz" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-
-      - name: Update AUR package
-        env:
-          VERSION: ${{ needs.meta.outputs.version }}
-          SHA_AMD64: ${{ steps.sha.outputs.amd64 }}
-          SHA_ARM64: ${{ steps.sha.outputs.arm64 }}
-          AUR_KEY: ${{ secrets.AUR_KEY }}
-        run: |
-          set -euo pipefail
-
-          mkdir -p ~/.ssh
-          ssh-keyscan aur.archlinux.org >> ~/.ssh/known_hosts
-          echo "${AUR_KEY}" > ~/.ssh/aur_key
-          chmod 600 ~/.ssh/aur_key
-          export GIT_SSH_COMMAND="ssh -i ~/.ssh/aur_key"
-
-          git clone "ssh://aur@aur.archlinux.org/tsdproxy-bin.git" aur-repo
-
-          cat > aur-repo/PKGBUILD <<PKGBUILD
-          pkgname=tsdproxy-bin
-          pkgver=${VERSION}
-          pkgrel=1
-          pkgdesc="Tailscale Docker reverse proxy — expose containers with one label"
-          arch=('x86_64' 'aarch64')
-          url="https://github.com/${REPOSITORY_NAME}"
-          license=('MIT')
-          provides=('tsdproxy')
-          conflicts=('tsdproxy')
-
-          source_x86_64=("\${pkgname}-\${pkgver}-linux-amd64.tar.gz::\${url}/releases/download/v\${pkgver}/tsdproxy_\${pkgver}_linux_amd64.tar.gz")
-          source_aarch64=("\${pkgname}-\${pkgver}-linux-arm64.tar.gz::\${url}/releases/download/v\${pkgver}/tsdproxy_\${pkgver}_linux_arm64.tar.gz")
-
-          sha256sums_x86_64=('${SHA_AMD64}')
-          sha256sums_aarch64=('${SHA_ARM64}')
-
-          package() {
-              install -Dm755 "tsdproxyd" "\${pkgdir}/usr/bin/tsdproxyd"
-              install -Dm644 "LICENSE" "\${pkgdir}/usr/share/licenses/\${pkgname}/LICENSE"
-          }
-          PKGBUILD
-
-          cd aur-repo
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          docker run --rm -v "$PWD:/build" archlinux:latest bash -c \
-            "cd /build && pacman -Sy --noconfirm pacman-contrib && makepkg --printsrcinfo > .SRCINFO"
-          git add PKGBUILD .SRCINFO
-          git commit -m "tsdproxy-bin ${VERSION}"
-          git push
