@@ -287,15 +287,14 @@ jobs:
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}
-            type=raw,value=latest,enable={{is_default_branch}}
-#            type=raw,value=latest,enable=${{ needs.meta.outputs.make_latest == 'true' }}
+            type=raw,value=latest,enable=${{ github.event.release.prerelease == false && github.event.release.draft == false }}
           labels: |
-            io.artifacthub.package.maintainers={"name":"Stephen Johnson","email":"stephenrjr@gmail.com"}
+            io.artifacthub.package.maintainers=[{"name":"Stephen Johnson","email":"stephenrjr@gmail.com"}]
             io.artifacthub.package.license=MIT
             org.opencontainers.image.title=tsdproxy
             org.opencontainers.image.description=TSDProxy
             org.opencontainers.image.created={{commit_date 'YYYY-MM-DDTHH:mm:ss.SSS[Z]'}}
-            org.opencontainers.image.url=https://github.com/$GITHUB_REPOSITORY
+            org.opencontainers.image.url=https://github.com/${{ github.repository }}
 
       - name: Build${{ inputs.dry_run == true && ' (dry-run, not pushed)' || '' }}
         id: push
